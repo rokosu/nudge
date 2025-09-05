@@ -1,0 +1,50 @@
+{% load accounting_tags %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Statement of Financial Position</title>
+</head>
+<body>
+    <h1>Statement of Financial Position</h1>
+
+    <h2>Assets</h2>
+    <h3>Current Assets</h3>
+    <ul>
+        {% for asset in current_assets %}
+            <li>{{ asset.name }}: {% currency_symbol %} {{ asset.balance }}</li>
+        {% endfor %}
+    </ul>
+    <h3>Non-Current Assets</h3>
+    <ul>
+        {% for asset in non_current_assets %}
+            <li>{{ asset.name }}: {% currency_symbol %} {{ asset.balance }}</li>
+        {% endfor %}
+    </ul>
+    <p><strong>Total Assets: {% currency_symbol %} {{ total_assets }}</strong></p>
+
+    <h2>Liabilities</h2>
+    <h3>Current Liabilities</h3>
+    <ul>
+        {% for liability in current_liabilities %}
+            <li>{{ liability.name }}: {% currency_symbol %} {{ liability.balance }}</li>
+        {% endfor %}
+    </ul>
+    <h3>Non-Current Liabilities</h3>
+    <ul>
+        {% for liability in non_current_liabilities %}
+            <li>{{ liability.name }}: {% currency_symbol %} {{ liability.balance }}</li>
+        {% endfor %}
+    </ul>
+    <p><strong>Total Liabilities: {% currency_symbol %} {{ total_liabilities }}</strong></p>
+
+    <h2>Equity</h2>
+    <ul>
+        {% for item in equity %}
+            <li>{{ item.name }}: {% currency_symbol %} {{ item.balance }}</li>
+        {% endfor %}
+    </ul>
+    <p><strong>Total Equity: {% currency_symbol %} {{ total_equity }}</strong></p>
+
+    <p><strong>Total Liabilities and Equity: {% currency_symbol %} {{ total_liabilities|add:total_equity }}</strong></p>
+</body>
+</html>

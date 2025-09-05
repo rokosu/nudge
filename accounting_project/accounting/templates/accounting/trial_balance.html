@@ -1,0 +1,35 @@
+{% load accounting_tags %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Trial Balance</title>
+</head>
+<body>
+    <h1>Trial Balance</h1>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Account</th>
+                <th>Debit</th>
+                <th>Credit</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for account in accounts %}
+            <tr>
+                <td>{{ account.name }}</td>
+                <td>{% if account.account_type == 'ASSET' or account.account_type == 'EXPENSE' %}{% currency_symbol %} {{ account.balance }}{% endif %}</td>
+                <td>{% if account.account_type == 'LIABILITY' or account.account_type == 'EQUITY' or account.account_type == 'REVENUE' %}{% currency_symbol %} {{ account.balance }}{% endif %}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr>
+                <td><strong>Total</strong></td>
+                <td><strong>{% currency_symbol %} {{ debit_total }}</strong></td>
+                <td><strong>{% currency_symbol %} {{ credit_total }}</strong></td>
+            </tr>
+        </tfoot>
+    </table>
+</body>
+</html>

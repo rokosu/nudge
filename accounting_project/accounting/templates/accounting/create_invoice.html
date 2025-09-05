@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Invoice</title>
+</head>
+<body>
+    <h1>Create a New Invoice</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <h2>Invoice Items</h2>
+        {{ formset.management_form }}
+        {% for item_form in formset %}
+            <div class="item-form">
+                {{ item_form.as_p }}
+            </div>
+        {% endfor %}
+
+        <button type="submit">Save Invoice</button>
+    </form>
+</body>
+</html>

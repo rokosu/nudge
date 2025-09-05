@@ -1,0 +1,31 @@
+{% load accounting_tags %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ledger for {{ account.name }}</title>
+</head>
+<body>
+    <h1>Ledger for {{ account.name }}</h1>
+    <p>Current Balance: {% currency_symbol %} {{ account.balance }}</p>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Description</th>
+                <th>Debit</th>
+                <th>Credit</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for entry in journal_entries %}
+            <tr>
+                <td>{{ entry.transaction.date }}</td>
+                <td>{{ entry.transaction.description }}</td>
+                <td>{% if entry.debit > 0 %}{% currency_symbol %} {{ entry.debit }}{% endif %}</td>
+                <td>{% if entry.credit > 0 %}{% currency_symbol %} {{ entry.credit }}{% endif %}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

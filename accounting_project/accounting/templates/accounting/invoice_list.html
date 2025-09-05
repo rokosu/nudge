@@ -1,0 +1,16 @@
+{% load accounting_tags %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Invoices</title>
+</head>
+<body>
+    <h1>Invoices</h1>
+    <a href="{% url 'create_invoice' %}">Add New Invoice</a>
+    <ul>
+        {% for invoice in invoices %}
+            <li>Invoice #{{ invoice.id }} - {{ invoice.customer.name }} - Total: {% currency_symbol %} {{ invoice.total_amount }}</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

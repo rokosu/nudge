@@ -1,0 +1,36 @@
+{% load accounting_tags %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Statement of Cash Flows</title>
+</head>
+<body>
+    <h1>Statement of Cash Flows</h1>
+
+    <h3>Cash Flow from Operating Activities</h3>
+    <ul>
+        {% for transaction in operating_activities %}
+            <li>{{ transaction.description }}</li>
+        {% endfor %}
+    </ul>
+    <p><strong>Net cash from operating activities: {% currency_symbol %} {{ total_operating }}</strong></p>
+
+    <h3>Cash Flow from Investing Activities</h3>
+    <ul>
+        {% for transaction in investing_activities %}
+            <li>{{ transaction.description }}</li>
+        {% endfor %}
+    </ul>
+    <p><strong>Net cash from investing activities: {% currency_symbol %} {{ total_investing }}</strong></p>
+
+    <h3>Cash Flow from Financing Activities</h3>
+    <ul>
+        {% for transaction in financing_activities %}
+            <li>{{ transaction.description }}</li>
+        {% endfor %}
+    </ul>
+    <p><strong>Net cash from financing activities: {% currency_symbol %} {{ total_financing }}</strong></p>
+
+    <p><strong>Net Increase/(Decrease) in Cash: {% currency_symbol %} {{ net_cash_flow }}</strong></p>
+</body>
+</html>

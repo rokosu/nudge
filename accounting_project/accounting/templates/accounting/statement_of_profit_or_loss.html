@@ -1,0 +1,28 @@
+{% load accounting_tags %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Statement of Profit or Loss</title>
+</head>
+<body>
+    <h1>Statement of Profit or Loss</h1>
+
+    <h2>Revenue</h2>
+    <ul>
+        {% for account in revenue_accounts %}
+            <li>{{ account.name }}: {% currency_symbol %} {{ account.balance }}</li>
+        {% endfor %}
+    </ul>
+    <p><strong>Total Revenue: {% currency_symbol %} {{ total_revenue }}</strong></p>
+
+    <h2>Expenses</h2>
+    <ul>
+        {% for account in expense_accounts %}
+            <li>{{ account.name }}: {% currency_symbol %} {{ account.balance }}</li>
+        {% endfor %}
+    </ul>
+    <p><strong>Total Expenses: {% currency_symbol %} {{ total_expenses }}</strong></p>
+
+    <p><strong>Net Profit: {% currency_symbol %} {{ net_profit }}</strong></p>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Notes to the Financial Statements</title>
+</head>
+<body>
+    <h1>Notes to the Financial Statements</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ formset.management_form }}
+        {% for form in formset %}
+            <div class="note-form">
+                {{ form.as_p }}
+            </div>
+        {% endfor %}
+        <button type="submit">Save Notes</button>
+    </form>
+</body>
+</html>
